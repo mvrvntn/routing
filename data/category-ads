@@ -89,6 +89,7 @@ domain:ads.samsung.com
 # Mobile Attribution & Telemetry Trackers
 domain:adjust.com
 domain:appsflyer.com
+domain:appsflyersdk.com
 domain:branch.io
 domain:kochava.com
 domain:singular.net

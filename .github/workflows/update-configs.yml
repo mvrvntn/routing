@@ -615,7 +615,7 @@ jobs:
           update_relocant_client "INCY"
 
           python3 - <<'PY'
-          import pathlib, yaml
+          import pathlib, re, yaml
 
           data = yaml.safe_load(pathlib.Path("MIHOMO/ru-apps.yaml").read_text(encoding="utf-8")) or {}
           seen, out = set(), []
@@ -626,8 +626,18 @@ jobs:
                   if pkg and pkg not in seen:
                       seen.add(pkg)
                       out.append(pkg)
-          assert out, "MIHOMO/ru-apps.yaml produced empty INCY/ru-apps.txt"
+          assert out, "MIHOMO/ru-apps.yaml produced empty ru-apps list"
           pathlib.Path("INCY/ru-apps.txt").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+
+          tpl_path = pathlib.Path("MIHOMO/template_remnawave.yaml")
+          tpl_text = tpl_path.read_text(encoding="utf-8")
+          begin = "    # BEGIN: ru-apps (synced from MIHOMO/ru-apps.yaml)"
+          end = "    # END: ru-apps"
+          pattern = re.compile(rf"({re.escape(begin)}\n).*?({re.escape(end)})", re.DOTALL)
+          assert pattern.search(tpl_text), "Missing ru-apps exclude-package markers in MIHOMO/template_remnawave.yaml"
+          body = "\n".join(f"    - {pkg}" for pkg in out) + "\n"
+          updated = pattern.sub(rf"\1{body}\2", tpl_text, count=1)
+          tpl_path.write_text(updated, encoding="utf-8", newline="\n")
           PY
 
       # --- 5.1 BUILD SHADOWROCKET CONFIGS & RULESETS ---
@@ -675,7 +685,7 @@ jobs:
           set -euo pipefail
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/category-geoblock-ru geosite.dat geoip.dat HAPP/ INCY/ RELOCANT/ SHADOWROCKET/ OPENWRT/ README.md
+          git add data/category-geoblock-ru geosite.dat geoip.dat HAPP/ INCY/ MIHOMO/template_remnawave.yaml RELOCANT/ SHADOWROCKET/ OPENWRT/ README.md
           if ! git diff --cached --quiet; then
             git commit -m "chore: обновление конфигураций роутинга и диплинков ${{ env.DAILY_TAG }} [skip ci]"
             git push origin main

@@ -312,9 +312,9 @@ payload:
   - PROCESS-NAME,com.allgoritm.youla
   - PROCESS-NAME,com.asmo.infometeos
   - PROCESS-NAME,com.birzha_rt
-  - PROCESS-NAME,com.bogg.art.vkt
+  - PROCESS-NAME,com.BOGG.ART.VKT
   - PROCESS-NAME,com.dartit.mobileagent
-  - PROCESS-NAME,com.dartit.rtcabinet
+  - PROCESS-NAME,com.dartit.RTcabinet
   - PROCESS-NAME,com.equeo.megafondraiv
   - PROCESS-NAME,com.gmeteos.infometeos
   - PROCESS-NAME,com.goodok.mts
@@ -453,7 +453,7 @@ payload:
   - PROCESS-NAME,ru.rostelecom.ideas
   - PROCESS-NAME,ru.rostelecom.vatsmobilelk
   - PROCESS-NAME,ru.rshb.dboul
-  - PROCESS-NAME,ru.rshb.digitalcoworkeroffice
+  - PROCESS-NAME,ru.rshb.digitalCoworkerOffice
   - PROCESS-NAME,ru.rshb.ips_qr
   - PROCESS-NAME,ru.rshb.privatebusiness
   - PROCESS-NAME,ru.rshb.svoe_rodnoe
@@ -501,7 +501,7 @@ payload:
   - PROCESS-NAME,ru.x5.foodru.rs
   - PROCESS-NAME,ru.x5.key
   - PROCESS-NAME,ru.x5.mfpnew
-  - PROCESS-NAME,ru.x5.mrm_android.personaldevice
+  - PROCESS-NAME,ru.x5.mrm_android.personalDevice
   - PROCESS-NAME,ru.x5.opermax.aura
   - PROCESS-NAME,ru.x5.rooms
   - PROCESS-NAME,ru.x5.wl.slata
@@ -543,3 +543,68 @@ payload:
   - PROCESS-NAME,ru.mchs.app
   - PROCESS-NAME,ru.sberbank.sberid
   - PROCESS-NAME,ru.cryptopro.csp
+  - PROCESS-NAME,ru.ivi.client
+  - PROCESS-NAME,com.amdteka
+  - PROCESS-NAME,com.vgtrk.smotrim
+  - PROCESS-NAME,com.ctcmediagroup.ctc
+  - PROCESS-NAME,tv.okko.androidtv
+  - PROCESS-NAME,ru.kinopoisk.tv
+  - PROCESS-NAME,com.gsgroup.tricoloronline
+  - PROCESS-NAME,com.gsgroup.tricoloronline.mobile
+  - PROCESS-NAME,tv.tricolor.video
+  - PROCESS-NAME,com.ertelecom.domrutv
+  - PROCESS-NAME,com.ertelecom.domrutvstb
+  - PROCESS-NAME,com.ertelecom.smarthome
+  - PROCESS-NAME,ru.mos.amina.app
+  - PROCESS-NAME,ru.mos.helper
+  - PROCESS-NAME,ru.mos.cms.erzapp
+  - PROCESS-NAME,ru.mos.dcloud.client
+  - PROCESS-NAME,ru.crpt.localmodule
+  - PROCESS-NAME,ru.crptech.foiv
+  - PROCESS-NAME,ru.crptech.pharma_scanner
+  - PROCESS-NAME,ru.mkb.mobile
+  - PROCESS-NAME,ru.simpls.brs2.mobbank
+  - PROCESS-NAME,com.bssys.mbcphone.rsbank
+  - PROCESS-NAME,ru.raiffeisen.android.rbo
+  - PROCESS-NAME,ru.gazprombank.broker
+  - PROCESS-NAME,ru.gazprombank.mobile.gpbbusiness
+  - PROCESS-NAME,ru.psbank.invest
+  - PROCESS-NAME,ru.psbank.softpos
+  - PROCESS-NAME,ru.tbank.myt
+  - PROCESS-NAME,com.flowwow
+  - PROCESS-NAME,ru.letu
+  - PROCESS-NAME,ru.rivegauche.app
+  - PROCESS-NAME,com.podrygka.app
+  - PROCESS-NAME,com.appteka.lapy
+  - PROCESS-NAME,ru.handh.petrovich
+  - PROCESS-NAME,ru.labirint.android
+  - PROCESS-NAME,ru.belkacar.belkacar
+  - PROCESS-NAME,ru.apteka
+  - PROCESS-NAME,ru.uteka.app
+  - PROCESS-NAME,com.docdoc.docdoc
+  - PROCESS-NAME,pro.ibolit.iBolitPatient.gemotest
+  - PROCESS-NAME,ru.boxberry.mobile
+  - PROCESS-NAME,ru.dpd.recipient
+  - PROCESS-NAME,com.dnsriteil.delivery
+  - PROCESS-NAME,ru.mvideo.service
+  - PROCESS-NAME,com.mvideo.mvseller
+  - PROCESS-NAME,ru.newamelia.mvideo
+  - PROCESS-NAME,ru.eapteka.courier
+  - PROCESS-NAME,ru.foodfox.vendor
+  - PROCESS-NAME,com.x5.courierapp
+  - PROCESS-NAME,io.itforces.android.timetable.rs
+  - PROCESS-NAME,ru.cpkrus.app
+  - PROCESS-NAME,ru.superapp.plus
+  - PROCESS-NAME,ru.yandex.cloud
+  - PROCESS-NAME,ru.yandex.rasp
+  - PROCESS-NAME,ru.yandex.mobile.avia
+  - PROCESS-NAME,ru.yandex.mobile.afisha
+  - PROCESS-NAME,ru.yandex.market.pickuppointpro
+  - PROCESS-NAME,com.yandex.internetometer
+  - PROCESS-NAME,com.yandex.browser.tv
+  - PROCESS-NAME,com.yandex.browser.corp
+  - PROCESS-NAME,com.ncloudtech.cloudoffice
+  - PROCESS-NAME,ru.ncloudtech.squadus
+  - PROCESS-NAME,com.kaspersky.kes
+  - PROCESS-NAME,com.kaspersky.who_calls
+  - PROCESS-NAME,com.drweb

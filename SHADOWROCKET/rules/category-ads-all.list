@@ -1,5 +1,5 @@
 # NAME: category-ads-all.list
-# TOTAL RULES: 113
+# TOTAL RULES: 114
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,ad.mail.ru
@@ -84,6 +84,7 @@ DOMAIN-SUFFIX,adx.ads.oppomobile.com
 DOMAIN-SUFFIX,ads.samsung.com
 DOMAIN-SUFFIX,adjust.com
 DOMAIN-SUFFIX,appsflyer.com
+DOMAIN-SUFFIX,appsflyersdk.com
 DOMAIN-SUFFIX,branch.io
 DOMAIN-SUFFIX,kochava.com
 DOMAIN-SUFFIX,singular.net

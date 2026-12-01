@@ -305,3 +305,35 @@ domain:ankasa.cn
 
 domain:stream.kick.com
 
+# Non-.ru Russian Services, Banks, Payments & Anti-DDoS WAF (Direct for iOS / Browser / Rule-set)
+domain:sberbank.online
+domain:sberbank-tele.com
+domain:vk.video
+domain:okkoapi.tv
+domain:amediateka.tech
+domain:flowwow.com
+domain:yadi.sk
+domain:yadisk.cc
+domain:yandex.taxi
+domain:yandex.team
+domain:yandex.mobi
+domain:yandex.am
+domain:yandex.ge
+domain:vkcs.cloud
+domain:bizmrg.com
+domain:rustore.team
+domain:rustore.tv
+domain:gazprombank.com
+domain:robokassa.com
+domain:payselection.com
+domain:unitpay.money
+domain:cian.site
+domain:russia.tv
+domain:spbtv.com
+domain:uma.media
+domain:kari.com
+domain:level.travel
+domain:variti.io
+domain:variti.net
+domain:stormwall.network
+

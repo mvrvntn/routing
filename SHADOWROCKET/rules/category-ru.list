@@ -1,5 +1,5 @@
 # NAME: category-ru.list
-# TOTAL RULES: 247
+# TOTAL RULES: 277
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,2ip.io
@@ -249,3 +249,33 @@ DOMAIN-SUFFIX,lumiunited.com
 DOMAIN-SUFFIX,lumiunited.cn
 DOMAIN-SUFFIX,ankasa.cn
 DOMAIN-SUFFIX,stream.kick.com
+DOMAIN-SUFFIX,sberbank.online
+DOMAIN-SUFFIX,sberbank-tele.com
+DOMAIN-SUFFIX,vk.video
+DOMAIN-SUFFIX,okkoapi.tv
+DOMAIN-SUFFIX,amediateka.tech
+DOMAIN-SUFFIX,flowwow.com
+DOMAIN-SUFFIX,yadi.sk
+DOMAIN-SUFFIX,yadisk.cc
+DOMAIN-SUFFIX,yandex.taxi
+DOMAIN-SUFFIX,yandex.team
+DOMAIN-SUFFIX,yandex.mobi
+DOMAIN-SUFFIX,yandex.am
+DOMAIN-SUFFIX,yandex.ge
+DOMAIN-SUFFIX,vkcs.cloud
+DOMAIN-SUFFIX,bizmrg.com
+DOMAIN-SUFFIX,rustore.team
+DOMAIN-SUFFIX,rustore.tv
+DOMAIN-SUFFIX,gazprombank.com
+DOMAIN-SUFFIX,robokassa.com
+DOMAIN-SUFFIX,payselection.com
+DOMAIN-SUFFIX,unitpay.money
+DOMAIN-SUFFIX,cian.site
+DOMAIN-SUFFIX,russia.tv
+DOMAIN-SUFFIX,spbtv.com
+DOMAIN-SUFFIX,uma.media
+DOMAIN-SUFFIX,kari.com
+DOMAIN-SUFFIX,level.travel
+DOMAIN-SUFFIX,variti.io
+DOMAIN-SUFFIX,variti.net
+DOMAIN-SUFFIX,stormwall.network

@@ -1,5 +1,5 @@
 # NAME: category-geoblock-ru.list
-# TOTAL RULES: 1732
+# TOTAL RULES: 1720
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,10minutemail.com
@@ -450,10 +450,6 @@ DOMAIN-SUFFIX,dual-a-0001.a-msedge.net
 DOMAIN-SUFFIX,ducati.com
 DOMAIN-SUFFIX,duolingo.com
 DOMAIN-SUFFIX,duolingo.org
-DOMAIN-SUFFIX,dv9cjr-cdn-settings.appsflyersdk.com
-DOMAIN-SUFFIX,dv9cjr-conversions.appsflyersdk.com
-DOMAIN-SUFFIX,dv9cjr-dlsdk.appsflyersdk.com
-DOMAIN-SUFFIX,dv9cjr-launches.appsflyersdk.com
 DOMAIN-SUFFIX,dw.com
 DOMAIN-SUFFIX,dyson.com
 DOMAIN-SUFFIX,dzcdn.net
@@ -1239,10 +1235,6 @@ DOMAIN-SUFFIX,remove.bg
 DOMAIN-SUFFIX,replicate.com
 DOMAIN-SUFFIX,replicate.delivery
 DOMAIN-SUFFIX,repo.mongodb.org
-DOMAIN-SUFFIX,reqhfg-cdn-settings.appsflyersdk.com
-DOMAIN-SUFFIX,reqhfg-conversions.appsflyersdk.com
-DOMAIN-SUFFIX,reqhfg-dlsdk.appsflyersdk.com
-DOMAIN-SUFFIX,reqhfg-launches.appsflyersdk.com
 DOMAIN-SUFFIX,res.cloudinary.com
 DOMAIN-SUFFIX,research.net
 DOMAIN-SUFFIX,resp.app
@@ -1252,10 +1244,6 @@ DOMAIN-SUFFIX,revolut.com
 DOMAIN-SUFFIX,rewards.bing.com
 DOMAIN-SUFFIX,rezka.ag
 DOMAIN-SUFFIX,ridl.io
-DOMAIN-SUFFIX,roovza-launches.appsflyersdk.com
-DOMAIN-SUFFIX,roovza.inapps.appsflyersdk.com
-DOMAIN-SUFFIX,roovza.launches.appsflyersdk.com
-DOMAIN-SUFFIX,roovza.skadsdk.appsflyersdk.com
 DOMAIN-SUFFIX,ru.bellingcat.com
 DOMAIN-SUFFIX,ru.depositphotos.com
 DOMAIN-SUFFIX,ru.krymr.com

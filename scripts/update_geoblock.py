@@ -24,6 +24,7 @@ DATA_DIR = REPO_ROOT / "data"
 GEOBLOCK_FILE = DATA_DIR / "category-geoblock-ru"
 CATEGORY_RU_FILE = DATA_DIR / "category-ru"
 WHITELIST_FILE = DATA_DIR / "whitelist"
+CATEGORY_ADS_FILE = DATA_DIR / "category-ads"
 TORRENT_FILE = DATA_DIR / "torrent"
 DIRECT_GAMING_FILES = (
     DATA_DIR / "epicgames",
@@ -157,9 +158,9 @@ def is_valid_domain(domain: str) -> bool:
 
 
 def load_protected_domains() -> set[str]:
-    """Load domains from category-ru, whitelist, torrent, and direct gaming lists to ensure they are never proxied."""
+    """Load domains from category-ru, whitelist, category-ads, torrent, and direct gaming lists to ensure they are never proxied."""
     protected = set(BARE_PROTECTED_SUFFIXES)
-    for file_path in (CATEGORY_RU_FILE, WHITELIST_FILE, TORRENT_FILE, *DIRECT_GAMING_FILES):
+    for file_path in (CATEGORY_RU_FILE, WHITELIST_FILE, CATEGORY_ADS_FILE, TORRENT_FILE, *DIRECT_GAMING_FILES):
         if not file_path.exists():
             continue
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
@@ -167,7 +168,7 @@ def load_protected_domains() -> set[str]:
                 d = clean_domain_string(line)
                 if d and is_valid_domain(d):
                     protected.add(d)
-    print(f"[Safety Gate] Loaded {len(protected)} protected domains from category-ru, whitelist, torrent, and gaming lists.")
+    print(f"[Safety Gate] Loaded {len(protected)} protected domains from category-ru, whitelist, category-ads, torrent, and gaming lists.")
     return protected
 
 

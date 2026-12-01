@@ -1229,8 +1229,16 @@ class TestToolsSuite(unittest.TestCase):
         ru_apps_path = os.path.join(BASE_DIR, "MIHOMO", "ru-apps.yaml")
         with open(ru_apps_path, "r", encoding="utf-8") as f:
             ru_apps_raw = f.read()
-        for pkg in ("ru.nalog.lkfl", "ru.nalog.lknpd", "ru.yandex.market", "ru.samokat.app", "ru.mchs.app", "ru.sberbank.sberid", "ru.cryptopro.csp"):
+        for pkg in (
+            "ru.nalog.lkfl", "ru.nalog.lknpd", "ru.yandex.market", "ru.samokat.app",
+            "ru.mchs.app", "ru.sberbank.sberid", "ru.cryptopro.csp",
+            "ru.ivi.client", "com.amdteka", "com.vgtrk.smotrim", "ru.mos.amina.app",
+            "com.flowwow", "ru.mkb.mobile", "ru.superapp.plus",
+            "com.BOGG.ART.VKT", "com.dartit.RTcabinet",
+            "ru.rshb.digitalCoworkerOffice", "ru.x5.mrm_android.personalDevice",
+        ):
             self.assertIn(pkg, ru_apps_raw, f"Missing {pkg} in MIHOMO/ru-apps.yaml")
+        self.assertNotIn("com.kaspersky.secure.connection", ru_apps_raw, "VPN client must stay out of ru-apps bypass list")
 
     def test_iphone_ram_and_whitelist_jsonsub_guardrails(self):
         """Ensure WHITELIST (UAV blackout bypass), JSONSUB, RELOCANT, and Shadowrocket stay iOS-safe."""
@@ -1283,6 +1291,14 @@ class TestToolsSuite(unittest.TestCase):
             gb_lines = {line.strip() for line in f if line.strip() and not line.startswith("#")}
         self.assertNotIn("domain:lava.ru", gb_lines)
         self.assertNotIn("domain:vivox.com", gb_lines)
+        self.assertFalse(
+            any(line == "domain:appsflyersdk.com" or line.endswith(".appsflyersdk.com") for line in gb_lines),
+            "appsflyersdk.com telemetry must stay out of data/category-geoblock-ru",
+        )
+
+        with open(os.path.join(BASE_DIR, "data", "category-ads"), "r", encoding="utf-8") as f:
+            ads_lines = {line.strip() for line in f if line.strip() and not line.startswith("#")}
+        self.assertIn("domain:appsflyersdk.com", ads_lines)
 
         with open(os.path.join(BASE_DIR, "data", "category-ru"), "r", encoding="utf-8") as f:
             ru_lines = {line.strip() for line in f if line.strip() and not line.startswith("#")}
@@ -1291,6 +1307,9 @@ class TestToolsSuite(unittest.TestCase):
             "dzen.com", "rutube.tv", "mts.digital", "avito.io", "rzd.com", "cdek.com",
             "bi.zone", "tpay.me", "sber.cloud", "rustore.app", "gosuslugi.app",
             "yandex.cloud", "yandexcloud.net", "ddos-guard.net", "qrator.net", "ngenix.net",
+            "sberbank.online", "vk.video", "okkoapi.tv", "amediateka.tech", "flowwow.com",
+            "yadi.sk", "yadisk.cc", "yandex.taxi", "vkcs.cloud", "bizmrg.com",
+            "rustore.team", "gazprombank.com", "robokassa.com", "variti.io", "stormwall.network",
         ):
             self.assertIn(f"domain:{dom}", ru_lines, f"Missing domain:{dom} in data/category-ru")
 
@@ -1300,11 +1319,12 @@ class TestToolsSuite(unittest.TestCase):
         self.assertIn("185.178.208.73/32", fix_lines)
 
     def test_incy_ru_apps_sync(self):
-        """Ensure INCY/ru-apps.txt is non-empty, clean plain-text package IDs matching MIHOMO/ru-apps.yaml."""
+        """Ensure INCY/ru-apps.txt and MIHOMO/template_remnawave.yaml exclude-package match MIHOMO/ru-apps.yaml."""
         import yaml
 
         src_path = os.path.join(BASE_DIR, "MIHOMO", "ru-apps.yaml")
         dst_path = os.path.join(BASE_DIR, "INCY", "ru-apps.txt")
+        tpl_path = os.path.join(BASE_DIR, "MIHOMO", "template_remnawave.yaml")
         self.assertTrue(os.path.isfile(dst_path), "INCY/ru-apps.txt must exist")
 
         with open(src_path, "r", encoding="utf-8") as f:
@@ -1329,6 +1349,17 @@ class TestToolsSuite(unittest.TestCase):
             self.assertFalse(any(ch.isspace() for ch in line), f"Whitespace found in INCY/ru-apps.txt: {line!r}")
         self.assertEqual(len(lines), len(set(lines)), "Duplicate package IDs found in INCY/ru-apps.txt")
         self.assertEqual(lines, expected, "INCY/ru-apps.txt must match MIHOMO/ru-apps.yaml package list")
+
+        with open(tpl_path, "r", encoding="utf-8") as f:
+            tpl_raw = f.read()
+        self.assertIn("# BEGIN: ru-apps", tpl_raw)
+        self.assertIn("# END: ru-apps", tpl_raw)
+        tpl_data = yaml.safe_load(tpl_raw) or {}
+        self.assertEqual(
+            (tpl_data.get("tun") or {}).get("exclude-package"),
+            expected,
+            "MIHOMO/template_remnawave.yaml tun.exclude-package must match MIHOMO/ru-apps.yaml",
+        )
 
 
 if __name__ == "__main__":
