@@ -1299,6 +1299,37 @@ class TestToolsSuite(unittest.TestCase):
         self.assertIn("109.238.90.239/32", fix_lines)
         self.assertIn("185.178.208.73/32", fix_lines)
 
+    def test_incy_ru_apps_sync(self):
+        """Ensure INCY/ru-apps.txt is non-empty, clean plain-text package IDs matching MIHOMO/ru-apps.yaml."""
+        import yaml
+
+        src_path = os.path.join(BASE_DIR, "MIHOMO", "ru-apps.yaml")
+        dst_path = os.path.join(BASE_DIR, "INCY", "ru-apps.txt")
+        self.assertTrue(os.path.isfile(dst_path), "INCY/ru-apps.txt must exist")
+
+        with open(src_path, "r", encoding="utf-8") as f:
+            data = yaml.safe_load(f) or {}
+        expected, seen = [], set()
+        for item in data.get("payload") or []:
+            s = str(item).strip()
+            if s.startswith("PROCESS-NAME,"):
+                pkg = s.split(",", 1)[1].strip()
+                if pkg and pkg not in seen:
+                    seen.add(pkg)
+                    expected.append(pkg)
+
+        with open(dst_path, "r", encoding="utf-8") as f:
+            raw = f.read()
+        self.assertTrue(raw.strip(), "INCY/ru-apps.txt must not be empty")
+        lines = raw.rstrip("\n").split("\n")
+        for line in lines:
+            self.assertTrue(line, "INCY/ru-apps.txt must not contain empty lines")
+            self.assertFalse(line.startswith("#"), f"Comment found in INCY/ru-apps.txt: {line}")
+            self.assertNotIn("PROCESS-NAME", line, f"PROCESS-NAME leaked into INCY/ru-apps.txt: {line}")
+            self.assertFalse(any(ch.isspace() for ch in line), f"Whitespace found in INCY/ru-apps.txt: {line!r}")
+        self.assertEqual(len(lines), len(set(lines)), "Duplicate package IDs found in INCY/ru-apps.txt")
+        self.assertEqual(lines, expected, "INCY/ru-apps.txt must match MIHOMO/ru-apps.yaml package list")
+
 
 if __name__ == "__main__":
     unittest.main()

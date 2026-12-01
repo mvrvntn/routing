@@ -614,6 +614,22 @@ jobs:
           update_relocant_client "HAPP"
           update_relocant_client "INCY"
 
+          python3 - <<'PY'
+          import pathlib, yaml
+
+          data = yaml.safe_load(pathlib.Path("MIHOMO/ru-apps.yaml").read_text(encoding="utf-8")) or {}
+          seen, out = set(), []
+          for item in data.get("payload") or []:
+              s = str(item).strip()
+              if s.startswith("PROCESS-NAME,"):
+                  pkg = s.split(",", 1)[1].strip()
+                  if pkg and pkg not in seen:
+                      seen.add(pkg)
+                      out.append(pkg)
+          assert out, "MIHOMO/ru-apps.yaml produced empty INCY/ru-apps.txt"
+          pathlib.Path("INCY/ru-apps.txt").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+          PY
+
       # --- 5.1 BUILD SHADOWROCKET CONFIGS & RULESETS ---
       - name: Build Shadowrocket profiles & rulesets
         run: |
@@ -706,6 +722,7 @@ jobs:
           for json in INCY/DEFAULT.JSON INCY/WHITELIST.JSON INCY/JSONSUB.JSON RELOCANT/INCY.JSON \
                       INCY/DEFAULT.DEEPLINK INCY/WHITELIST.DEEPLINK INCY/JSONSUB.DEEPLINK RELOCANT/INCY.DEEPLINK \
                       INCY/DEFAULT.AUTOROUTING INCY/WHITELIST.AUTOROUTING INCY/JSONSUB.AUTOROUTING RELOCANT/INCY.AUTOROUTING \
+                      INCY/ru-apps.txt \
                       HAPP/DEFAULT.JSON HAPP/WHITELIST.JSON HAPP/JSONSUB.JSON RELOCANT/HAPP.JSON \
                       HAPP/DEFAULT.DEEPLINK HAPP/WHITELIST.DEEPLINK HAPP/JSONSUB.DEEPLINK RELOCANT/HAPP.DEEPLINK \
                       RELOCANT/mihomo.yaml MIHOMO/default.yaml MIHOMO/template_remnawave.yaml MIHOMO/template_whitelist.yaml MIHOMO/template_3x-ui.yaml \
