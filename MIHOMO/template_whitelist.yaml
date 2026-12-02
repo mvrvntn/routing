@@ -18,6 +18,8 @@ allow-lan: false
 ipv6: true
 unified-delay: true
 tcp-concurrent: true
+keep-alive-idle: 30
+keep-alive-interval: 30
 
 tun:
   enable: true
@@ -48,6 +50,8 @@ tun:
 dns:
   enable: true
   ipv6: false
+  cache-algorithm: arc
+  prefer-h3: false
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
@@ -147,10 +151,10 @@ proxy-groups:
 
   - name: 🇫🇲❯ АВТО
     type: url-test
-    tolerance: 50
+    tolerance: 150
     url: http://cp.cloudflare.com/generate_204
     expected-status: 204
-    interval: 180
+    interval: 300
     timeout: 3000
     max-failed-times: 2
     lazy: true

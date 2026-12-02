@@ -1,5 +1,5 @@
 # NAME: category-ru.list
-# TOTAL RULES: 277
+# TOTAL RULES: 296
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,2ip.io
@@ -235,6 +235,7 @@ DOMAIN-SUFFIX,push.hicloud.com
 DOMAIN-SUFFIX,dbankcloud.com
 DOMAIN-SUFFIX,mtalk.google.com
 DOMAIN-SUFFIX,fcm.googleapis.com
+DOMAIN-SUFFIX,fcm-xmpp.googleapis.com
 DOMAIN-SUFFIX,alt1-mtalk.google.com
 DOMAIN-SUFFIX,alt2-mtalk.google.com
 DOMAIN-SUFFIX,alt3-mtalk.google.com
@@ -279,3 +280,21 @@ DOMAIN-SUFFIX,level.travel
 DOMAIN-SUFFIX,variti.io
 DOMAIN-SUFFIX,variti.net
 DOMAIN-SUFFIX,stormwall.network
+DOMAIN-SUFFIX,nspk.com
+DOMAIN-SUFFIX,wbwh.tech
+DOMAIN-SUFFIX,sber.pro
+DOMAIN-SUFFIX,sberauto.com
+DOMAIN-SUFFIX,kinopoisk.net
+DOMAIN-SUFFIX,band.link
+DOMAIN-SUFFIX,vitrina.tv
+DOMAIN-SUFFIX,samokat.tech
+DOMAIN-SUFFIX,dodostatic.net
+DOMAIN-SUFFIX,ozonru.com
+DOMAIN-SUFFIX,2gis.biz
+DOMAIN-SUFFIX,2gis.io
+DOMAIN-SUFFIX,drweb.com
+DOMAIN-SUFFIX,tildacdn.com
+DOMAIN-SUFFIX,vigo.tech
+DOMAIN-SUFFIX,vtbcapital.com
+DOMAIN-SUFFIX,importx5.com
+DOMAIN-SUFFIX,ok.games

@@ -846,15 +846,27 @@ class TestToolsSuite(unittest.TestCase):
             idx_steam = next(i for i, r in enumerate(rules) if r.startswith("RULE-SET,steam,"))
             idx_games = next(i for i, r in enumerate(rules) if r.startswith("RULE-SET,games,"))
             idx_fcm = next(i for i, r in enumerate(rules) if r == "DOMAIN-SUFFIX,fcm.googleapis.com,DIRECT")
+            idx_fcm_xmpp = next(i for i, r in enumerate(rules) if r == "DOMAIN-SUFFIX,fcm-xmpp.googleapis.com,DIRECT")
             idx_geo = next(i for i, r in enumerate(rules) if r.startswith("RULE-SET,category-geoblock-ru,"))
             self.assertLess(idx_yt, idx_geo, f"youtube rule must precede category-geoblock-ru in {fname}")
             self.assertLess(idx_dc, idx_geo, f"discord rule must precede category-geoblock-ru in {fname}")
             self.assertLess(idx_steam, idx_geo, f"steam rule must precede category-geoblock-ru in {fname}")
             self.assertLess(idx_games, idx_geo, f"games rule must precede category-geoblock-ru in {fname}")
             self.assertLess(idx_fcm, idx_geo, f"FCM push rule must precede category-geoblock-ru in {fname}")
+            self.assertLess(idx_fcm_xmpp, idx_geo, f"FCM XMPP push rule must precede category-geoblock-ru in {fname}")
+
+            url_test_groups = [g for g in data.get("proxy-groups", []) if g.get("type") == "url-test"]
+            self.assertTrue(url_test_groups, f"Expected url-test group in {fname}")
+            for g in url_test_groups:
+                self.assertEqual(g.get("interval"), 300, f"url-test interval mismatch in {fname}")
+                self.assertEqual(g.get("tolerance"), 150, f"url-test tolerance mismatch in {fname}")
 
             if fname in ("default.yaml", "template_remnawave.yaml"):
+                self.assertEqual(data.get("keep-alive-idle"), 30, f"keep-alive-idle mismatch in {fname}")
+                self.assertEqual(data.get("keep-alive-interval"), 30, f"keep-alive-interval mismatch in {fname}")
                 dns_cfg = data.get("dns", {})
+                self.assertEqual(dns_cfg.get("cache-algorithm"), "arc", f"dns.cache-algorithm mismatch in {fname}")
+                self.assertIs(dns_cfg.get("prefer-h3"), False, f"dns.prefer-h3 must be False in {fname}")
                 self.assertIs(dns_cfg.get("respect-rules"), True, f"dns.respect-rules must be True in {fname}")
                 self.assertEqual(
                     dns_cfg.get("direct-nameserver"),
@@ -1313,8 +1325,13 @@ class TestToolsSuite(unittest.TestCase):
             "sberbank.online", "vk.video", "okkoapi.tv", "amediateka.tech", "flowwow.com",
             "yadi.sk", "yadisk.cc", "yandex.taxi", "vkcs.cloud", "bizmrg.com",
             "rustore.team", "gazprombank.com", "robokassa.com", "variti.io", "stormwall.network",
+            "fcm-xmpp.googleapis.com", "nspk.com", "wbwh.tech", "sber.pro", "sberauto.com",
+            "kinopoisk.net", "band.link", "vitrina.tv", "samokat.tech", "dodostatic.net",
+            "ozonru.com", "2gis.biz", "2gis.io", "drweb.com", "ok.games",
         ):
             self.assertIn(f"domain:{dom}", ru_lines, f"Missing domain:{dom} in data/category-ru")
+        for parked in ("sbrf.com", "avito.net", "ozoncloud.com", "gosuslugi.org", "mos.city"):
+            self.assertNotIn(f"domain:{parked}", ru_lines, f"Parked domain:{parked} must stay out of data/category-ru")
 
         with open(os.path.join(BASE_DIR, "geoip", "CUSTOM-FIX-ADD.txt"), "r", encoding="utf-8") as f:
             fix_lines = {line.strip() for line in f if line.strip() and not line.startswith("#")}

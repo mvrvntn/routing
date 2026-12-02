@@ -50,6 +50,8 @@ allow-lan: false
 ipv6: true # для перехвата ipv6 трафика в ядро
 unified-delay: true
 tcp-concurrent: true
+keep-alive-idle: 30
+keep-alive-interval: 30
 tun:
   enable: true
   stack: system
@@ -703,6 +705,8 @@ tun:
 dns:
   enable: true
   ipv6: false
+  cache-algorithm: arc
+  prefer-h3: false
   enhanced-mode: fake-ip # fake-ip/redir-host
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
@@ -858,10 +862,10 @@ proxy-groups:
     expected-status: 204
   - name: 🇫🇲❯ АВТО
     type: url-test
-    tolerance: 50
+    tolerance: 150
     url: https://www.gstatic.com/generate_204
     expected-status: 204
-    interval: 180
+    interval: 300
     lazy: true
     exclude-filter: "❯.+(⭐|🪞|⚡)"
     exclude-type: "shadowsocks|ss"
@@ -1193,6 +1197,7 @@ rules:
   - DST-PORT,5228-5230,DIRECT
   - DOMAIN-KEYWORD,mtalk,DIRECT
   - DOMAIN-SUFFIX,fcm.googleapis.com,DIRECT
+  - DOMAIN-SUFFIX,fcm-xmpp.googleapis.com,DIRECT
 
   # --- Игровые загрузки (CDN дистрибутивов) — напрямую на максимальной скорости провайдера ---
   # Замеры скорости (Speedtest / Fast.com)

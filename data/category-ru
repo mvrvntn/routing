@@ -283,6 +283,7 @@ domain:push.hicloud.com
 domain:dbankcloud.com
 domain:mtalk.google.com
 domain:fcm.googleapis.com
+domain:fcm-xmpp.googleapis.com
 domain:alt1-mtalk.google.com
 domain:alt2-mtalk.google.com
 domain:alt3-mtalk.google.com
@@ -336,4 +337,22 @@ domain:level.travel
 domain:variti.io
 domain:variti.net
 domain:stormwall.network
+domain:nspk.com
+domain:wbwh.tech
+domain:sber.pro
+domain:sberauto.com
+domain:kinopoisk.net
+domain:band.link
+domain:vitrina.tv
+domain:samokat.tech
+domain:dodostatic.net
+domain:ozonru.com
+domain:2gis.biz
+domain:2gis.io
+domain:drweb.com
+domain:tildacdn.com
+domain:vigo.tech
+domain:vtbcapital.com
+domain:importx5.com
+domain:ok.games
 
