@@ -242,6 +242,10 @@ jobs:
             unzip -o -j /tmp/GeoLite2-ASN-CSV.zip '*/GeoLite2-ASN-Blocks-*.csv' -d ./geolite2 || true
           fi
 
+          if ${{ env.CURL }} -o /tmp/telegram_cidr.txt https://core.telegram.org/resources/cidr.txt; then
+            python3 -c 'import ipaddress, pathlib; p = pathlib.Path("telegram.txt"); cur = [l.strip() for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]; add = [str(ipaddress.ip_network(l.strip(), strict=False)) for l in pathlib.Path("/tmp/telegram_cidr.txt").read_text(encoding="utf-8").splitlines() if l.strip() and not l.strip().startswith("#")]; assert add; p.write_text("\n".join(dict.fromkeys(cur + add)) + "\n", encoding="utf-8")' || true
+          fi
+
       - name: Build geoip.dat
         working-directory: geoip_src
         run: |
