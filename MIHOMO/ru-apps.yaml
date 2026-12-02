@@ -608,3 +608,16 @@ payload:
   - PROCESS-NAME,com.kaspersky.kes
   - PROCESS-NAME,com.kaspersky.who_calls
   - PROCESS-NAME,com.drweb
+  - PROCESS-NAME,com.bssys.novikomretail
+  - PROCESS-NAME,com.hicebank.android
+  - PROCESS-NAME,com.altyn.wallet
+  - PROCESS-NAME,lc.deck.tattelecom
+  - PROCESS-NAME,home.tuvio.com
+  - PROCESS-NAME,ru.manzanagroup.taif
+  - PROCESS-NAME,com.platfomni.saas.ma
+  - PROCESS-NAME,ru.ibreform.rtlink
+  - PROCESS-NAME,ru.naumen.sdmobile
+  - PROCESS-NAME,ru.kinomax
+  - PROCESS-NAME,com.cinema5.cinemasapp
+  - PROCESS-NAME,com.podsas.sasflix
+  - PROCESS-NAME,ru.pepper

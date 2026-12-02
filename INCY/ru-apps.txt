@@ -607,3 +607,16 @@ ru.ncloudtech.squadus
 com.kaspersky.kes
 com.kaspersky.who_calls
 com.drweb
+com.bssys.novikomretail
+com.hicebank.android
+com.altyn.wallet
+lc.deck.tattelecom
+home.tuvio.com
+ru.manzanagroup.taif
+com.platfomni.saas.ma
+ru.ibreform.rtlink
+ru.naumen.sdmobile
+ru.kinomax
+com.cinema5.cinemasapp
+com.podsas.sasflix
+ru.pepper

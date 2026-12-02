@@ -1236,9 +1236,12 @@ class TestToolsSuite(unittest.TestCase):
             "com.flowwow", "ru.mkb.mobile", "ru.superapp.plus",
             "com.BOGG.ART.VKT", "com.dartit.RTcabinet",
             "ru.rshb.digitalCoworkerOffice", "ru.x5.mrm_android.personalDevice",
+            "com.bssys.novikomretail", "com.hicebank.android", "com.altyn.wallet",
+            "ru.ibreform.rtlink", "ru.kinomax", "com.podsas.sasflix", "ru.pepper",
         ):
             self.assertIn(pkg, ru_apps_raw, f"Missing {pkg} in MIHOMO/ru-apps.yaml")
         self.assertNotIn("com.kaspersky.secure.connection", ru_apps_raw, "VPN client must stay out of ru-apps bypass list")
+        self.assertNotIn("ru.fourpda.client", ru_apps_raw, "4PDA is geoblocked/proxied and must stay out of ru-apps bypass list")
 
     def test_iphone_ram_and_whitelist_jsonsub_guardrails(self):
         """Ensure WHITELIST (UAV blackout bypass), JSONSUB, RELOCANT, and Shadowrocket stay iOS-safe."""
