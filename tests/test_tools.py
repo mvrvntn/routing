@@ -1314,6 +1314,7 @@ class TestToolsSuite(unittest.TestCase):
         with open(os.path.join(BASE_DIR, "data", "category-ads"), "r", encoding="utf-8") as f:
             ads_lines = {line.strip() for line in f if line.strip() and not line.startswith("#")}
         self.assertIn("domain:appsflyersdk.com", ads_lines)
+        self.assertIn("domain:mytopf.com", ads_lines)
 
         with open(os.path.join(BASE_DIR, "data", "category-ru"), "r", encoding="utf-8") as f:
             ru_lines = {line.strip() for line in f if line.strip() and not line.startswith("#")}
@@ -1328,10 +1329,17 @@ class TestToolsSuite(unittest.TestCase):
             "fcm-xmpp.googleapis.com", "nspk.com", "wbwh.tech", "sber.pro", "sberauto.com",
             "kinopoisk.net", "band.link", "vitrina.tv", "samokat.tech", "dodostatic.net",
             "ozonru.com", "2gis.biz", "2gis.io", "drweb.com", "ok.games",
+            "yndx.net", "rbsgate.com", "rbsuat.com", "cdn-vk.net", "ivicdn.tv",
+            "koshelek.app", "spasibo.digital", "flowwow-images.com", "restream-media.net",
+            "mts-ws.net", "yclients.com", "boosty.to", "wibes.com", "selectel.io",
+            "beget.cloud", "t1.cloud", "tildacdn.net",
         ):
             self.assertIn(f"domain:{dom}", ru_lines, f"Missing domain:{dom} in data/category-ru")
-        for parked in ("sbrf.com", "avito.net", "ozoncloud.com", "gosuslugi.org", "mos.city"):
-            self.assertNotIn(f"domain:{parked}", ru_lines, f"Parked domain:{parked} must stay out of data/category-ru")
+        for parked in (
+            "sbrf.com", "avito.net", "ozoncloud.com", "gosuslugi.org", "mos.city",
+            "joyreactor.cc", "tilda.ws", "x5.com", "comss.one", "funpay.com",
+        ):
+            self.assertNotIn(f"domain:{parked}", ru_lines, f"Parked/risky domain:{parked} must stay out of data/category-ru")
 
         with open(os.path.join(BASE_DIR, "geoip", "CUSTOM-FIX-ADD.txt"), "r", encoding="utf-8") as f:
             fix_lines = {line.strip() for line in f if line.strip() and not line.startswith("#")}
