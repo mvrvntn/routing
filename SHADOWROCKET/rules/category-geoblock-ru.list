@@ -1,5 +1,5 @@
 # NAME: category-geoblock-ru.list
-# TOTAL RULES: 1720
+# TOTAL RULES: 1721
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,10minutemail.com
@@ -7,6 +7,7 @@ DOMAIN-SUFFIX,1337x.to
 DOMAIN-SUFFIX,2407.pl
 DOMAIN-SUFFIX,37signals.com
 DOMAIN-SUFFIX,4pda.to
+DOMAIN-SUFFIX,64.media.tumblr.com
 DOMAIN-SUFFIX,6pm.com
 DOMAIN-SUFFIX,7tv.app
 DOMAIN-SUFFIX,8chan.moe
