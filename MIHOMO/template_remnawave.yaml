@@ -441,7 +441,6 @@ tun:
     - com.wildberries.wbkey
     - com.wms_mm_point.mm_delivery_point
     - com.yandex.aliceapp
-    - com.yandex.browser.lite
     - com.yandex.shedevrus
     - games.my.cloud
     - games.my.cloud.tv
@@ -600,7 +599,6 @@ tun:
     - wildberries.business
     - com.uma.musicvk
     - ru.zen.android
-    - com.yandex.browser
     - com.yandex.searchapp
     - ru.alfastrah.app
     - ru.bankuralsib.mb.android

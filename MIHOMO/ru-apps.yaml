@@ -361,7 +361,6 @@ payload:
   - PROCESS-NAME,com.wildberries.wbkey
   - PROCESS-NAME,com.wms_mm_point.mm_delivery_point
   - PROCESS-NAME,com.yandex.aliceapp
-  - PROCESS-NAME,com.yandex.browser.lite
   - PROCESS-NAME,com.yandex.shedevrus
   - PROCESS-NAME,games.my.cloud
   - PROCESS-NAME,games.my.cloud.tv
@@ -520,7 +519,6 @@ payload:
   - PROCESS-NAME,wildberries.business
   - PROCESS-NAME,com.uma.musicvk
   - PROCESS-NAME,ru.zen.android
-  - PROCESS-NAME,com.yandex.browser
   - PROCESS-NAME,com.yandex.searchapp
   - PROCESS-NAME,ru.alfastrah.app
   - PROCESS-NAME,ru.bankuralsib.mb.android
