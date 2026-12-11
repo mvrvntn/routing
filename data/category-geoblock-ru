@@ -278,6 +278,7 @@ domain:cdn-spotify-experiments.conductrics.com
 domain:cdn-telegram.org
 domain:cdn.betterttv.net
 domain:cdn.jsdelivr.net
+domain:cdn.openaimerge.com
 domain:cdn2site.com
 domain:cdninstagram.com
 domain:cdromance.org
@@ -651,6 +652,7 @@ domain:httptoolkit.com
 domain:huggingface.co
 domain:hulu.com
 domain:hulustream.com
+domain:humb.apple.com
 domain:humblebundle.com
 domain:hume.ai
 domain:hybrid-analysis.com
@@ -671,6 +673,7 @@ domain:iichan.hk
 domain:ikea.com
 domain:imagecache365.com
 domain:imagedelivery.net
+domain:images.workoscdn.com
 domain:imgur.com
 domain:indeed.com
 domain:infineon.com
@@ -1226,6 +1229,7 @@ domain:redislabs.com
 domain:redtube.com
 domain:refactoring.guru
 domain:refinitiv.com
+domain:register.appattest.apple.com
 domain:reka.ai
 domain:remna.st
 domain:remove.bg
@@ -1657,6 +1661,7 @@ domain:wixmp.com
 domain:wk.cz
 domain:wonderclub.com
 domain:workos.com
+domain:workos.imgix.net
 domain:wpengine.com
 domain:wunderground.com
 domain:www.currenttime.tv

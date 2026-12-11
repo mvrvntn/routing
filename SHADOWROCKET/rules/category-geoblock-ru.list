@@ -1,5 +1,5 @@
 # NAME: category-geoblock-ru.list
-# TOTAL RULES: 1721
+# TOTAL RULES: 1726
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,10minutemail.com
@@ -282,6 +282,7 @@ DOMAIN-SUFFIX,cdn-spotify-experiments.conductrics.com
 DOMAIN-SUFFIX,cdn-telegram.org
 DOMAIN-SUFFIX,cdn.betterttv.net
 DOMAIN-SUFFIX,cdn.jsdelivr.net
+DOMAIN-SUFFIX,cdn.openaimerge.com
 DOMAIN-SUFFIX,cdn2site.com
 DOMAIN-SUFFIX,cdninstagram.com
 DOMAIN-SUFFIX,cdromance.org
@@ -655,6 +656,7 @@ DOMAIN-SUFFIX,httptoolkit.com
 DOMAIN-SUFFIX,huggingface.co
 DOMAIN-SUFFIX,hulu.com
 DOMAIN-SUFFIX,hulustream.com
+DOMAIN-SUFFIX,humb.apple.com
 DOMAIN-SUFFIX,humblebundle.com
 DOMAIN-SUFFIX,hume.ai
 DOMAIN-SUFFIX,hybrid-analysis.com
@@ -675,6 +677,7 @@ DOMAIN-SUFFIX,iichan.hk
 DOMAIN-SUFFIX,ikea.com
 DOMAIN-SUFFIX,imagecache365.com
 DOMAIN-SUFFIX,imagedelivery.net
+DOMAIN-SUFFIX,images.workoscdn.com
 DOMAIN-SUFFIX,imgur.com
 DOMAIN-SUFFIX,indeed.com
 DOMAIN-SUFFIX,infineon.com
@@ -1230,6 +1233,7 @@ DOMAIN-SUFFIX,redislabs.com
 DOMAIN-SUFFIX,redtube.com
 DOMAIN-SUFFIX,refactoring.guru
 DOMAIN-SUFFIX,refinitiv.com
+DOMAIN-SUFFIX,register.appattest.apple.com
 DOMAIN-SUFFIX,reka.ai
 DOMAIN-SUFFIX,remna.st
 DOMAIN-SUFFIX,remove.bg
@@ -1661,6 +1665,7 @@ DOMAIN-SUFFIX,wixmp.com
 DOMAIN-SUFFIX,wk.cz
 DOMAIN-SUFFIX,wonderclub.com
 DOMAIN-SUFFIX,workos.com
+DOMAIN-SUFFIX,workos.imgix.net
 DOMAIN-SUFFIX,wpengine.com
 DOMAIN-SUFFIX,wunderground.com
 DOMAIN-SUFFIX,www.currenttime.tv
