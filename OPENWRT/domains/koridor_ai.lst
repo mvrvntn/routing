@@ -30,6 +30,8 @@ arkoselabs.com
 assistant-s3-pa.googleapis.com
 bard-pa.googleapis.com
 bard.google.com
+cdn.openaimerge.com
+cdn.workos.com
 challenges.cloudflare.com
 chat.com
 chatgpt.com
@@ -60,6 +62,7 @@ colab.research.google.com
 copilot.microsoft.com
 coze.com
 crixet.com
+ct.sendgrid.net
 cursor-cdn.com
 cursor.com
 cursor.sh
@@ -79,6 +82,8 @@ fal.media
 featuregates.org
 flow.google
 flow.google.com
+forwarder.workos.com
+frontend-apps-multi-region.workos.com
 funcaptcha.com
 geller-pa.googleapis.com
 gemini.google
@@ -96,7 +101,12 @@ hf.co
 hf.space
 host.livekit.cloud
 huggingface.co
+humb.apple.com
 hyperbolic.xyz
+images.workoscdn.com
+intercom.io
+intercomcdn.com
+js.stripe.com
 jules.google
 jules.google.com
 klingai.com
@@ -147,13 +157,16 @@ pplx.ai
 proactivebackend-pa.googleapis.com
 prodregistryv2.org
 production-openaicom-storage.azureedge.net
+register.appattest.apple.com
 replicate.com
 replicate.delivery
 robinfrontend-pa.googleapis.com
+rum.browser-intake-datadoghq.com
 runway.com
 runwayml.com
 sentry.io
 servd-anthropic-website.b-cdn.net
+setup.workos.com
 sora.com
 speechs3-pa.googleapis.com
 speechs3proto2-pa.googleapis.com
@@ -172,4 +185,5 @@ udio.com
 v0.dev
 waa-pa.googleapis.com
 webpubsub.azure.com
+workos.imgix.net
 x.ai

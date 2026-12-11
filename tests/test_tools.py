@@ -1061,6 +1061,7 @@ class TestToolsSuite(unittest.TestCase):
             "featuregates.org",
             "prodregistryv2.org",
             "statsigapi.net",
+            "intercom.io",  # OpenAI's official network allowlist includes *.intercom.io.
             "antigravity-unleash.goog",
             "antigravity.google",
             "antigravity.googleapis.com",
@@ -1106,7 +1107,6 @@ class TestToolsSuite(unittest.TestCase):
             "launchdarkly.com",
             "segment.io",
             "segment.com",
-            "intercom.io",
             "auth0.com",
             "cloudflareinsights.com",
             "cloudflare-ech.com",

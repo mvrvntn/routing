@@ -1,5 +1,5 @@
 # NAME: ai.list
-# TOTAL RULES: 172
+# TOTAL RULES: 186
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,openai.com
@@ -35,6 +35,20 @@ DOMAIN-SUFFIX,chatgpt.livekit.cloud
 DOMAIN-SUFFIX,host.livekit.cloud
 DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-SUFFIX,sentry.io
+DOMAIN,cdn.openaimerge.com
+DOMAIN-SUFFIX,ct.sendgrid.net
+DOMAIN-SUFFIX,intercom.io
+DOMAIN-SUFFIX,intercomcdn.com
+DOMAIN,cdn.workos.com
+DOMAIN,forwarder.workos.com
+DOMAIN,frontend-apps-multi-region.workos.com
+DOMAIN,setup.workos.com
+DOMAIN,images.workoscdn.com
+DOMAIN,workos.imgix.net
+DOMAIN,js.stripe.com
+DOMAIN,rum.browser-intake-datadoghq.com
+DOMAIN,humb.apple.com
+DOMAIN,register.appattest.apple.com
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,anthropic.team
 DOMAIN-SUFFIX,ant.dev

@@ -33,6 +33,22 @@ domain:host.livekit.cloud
 domain:turn.livekit.cloud
 domain:sentry.io
 
+# OpenAI network allowlist: https://help.openai.com/en/articles/9247338
+full:cdn.openaimerge.com
+domain:ct.sendgrid.net
+domain:intercom.io
+domain:intercomcdn.com
+full:cdn.workos.com
+full:forwarder.workos.com
+full:frontend-apps-multi-region.workos.com
+full:setup.workos.com
+full:images.workoscdn.com
+full:workos.imgix.net
+full:js.stripe.com
+full:rum.browser-intake-datadoghq.com
+full:humb.apple.com
+full:register.appattest.apple.com
+
 # Anthropic & Claude
 domain:anthropic.com
 domain:anthropic.team
