@@ -243,8 +243,11 @@ jobs:
           fi
 
           if ${{ env.CURL }} -o /tmp/telegram_cidr.txt https://core.telegram.org/resources/cidr.txt; then
-            python3 -c 'import ipaddress, pathlib; p = pathlib.Path("telegram.txt"); cur = [l.strip() for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]; add = [str(ipaddress.ip_network(l.strip(), strict=False)) for l in pathlib.Path("/tmp/telegram_cidr.txt").read_text(encoding="utf-8").splitlines() if l.strip() and not l.strip().startswith("#")]; assert add; p.write_text("\n".join(dict.fromkeys(cur + add)) + "\n", encoding="utf-8")' || true
+            python3 ../scripts/update_telegram.py ../geoip/telegram.txt /tmp/telegram_cidr.txt || echo "::warning::Invalid Telegram update; keeping previous CIDRs"
+          else
+            echo "::warning::Telegram download failed; keeping previous CIDRs"
           fi
+          cp -f ../geoip/telegram.txt telegram.txt
 
       - name: Build geoip.dat
         working-directory: geoip_src
@@ -255,7 +258,7 @@ jobs:
           rm -rf output
           ./geoip_builder convert -c config.json
           test -s output/dat/geoip.dat
-          if [ "${{ github.event_name }}" = "push" ] && [ -s ../geoip.dat ] && ! git -C .. diff --name-only HEAD~1 HEAD | grep -q '^geoip/'; then
+          if [ "${{ github.event_name }}" = "push" ] && [ -s ../geoip.dat ] && git -C .. diff --quiet -- geoip/telegram.txt && ! git -C .. diff --name-only HEAD~1 HEAD | grep -q '^geoip/'; then
             echo "geoip/ unchanged on push event ? preserving existing geoip.dat to avoid unnecessary SHA-256 churn"
           else
             cp -f output/dat/geoip.dat ../geoip.dat
@@ -689,7 +692,7 @@ jobs:
           set -euo pipefail
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/category-geoblock-ru geosite.dat geoip.dat HAPP/ INCY/ MIHOMO/template_remnawave.yaml RELOCANT/ SHADOWROCKET/ OPENWRT/ README.md
+          git add data/category-geoblock-ru geoip/telegram.txt geosite.dat geoip.dat HAPP/ INCY/ MIHOMO/template_remnawave.yaml RELOCANT/ SHADOWROCKET/ OPENWRT/ README.md
           if ! git diff --cached --quiet; then
             git commit -m "chore: обновление конфигураций роутинга и диплинков ${{ env.DAILY_TAG }} [skip ci]"
             git push origin main
