@@ -1,5 +1,5 @@
 # NAME: epicgames.list
-# TOTAL RULES: 29
+# TOTAL RULES: 31
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,3lateral.com
@@ -13,6 +13,8 @@ DOMAIN-SUFFIX,easyanticheat.net
 DOMAIN-SUFFIX,epicgames.com
 DOMAIN-SUFFIX,epicgames.dev
 DOMAIN-SUFFIX,epicgamescdn.com
+DOMAIN,egdownload.fastly-edge.com
+DOMAIN,epicgames-download1.akamaized.net
 DOMAIN-SUFFIX,fab.com
 DOMAIN-SUFFIX,fortnite.com
 DOMAIN-SUFFIX,hyprsense.com

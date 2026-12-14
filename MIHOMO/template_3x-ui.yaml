@@ -436,6 +436,22 @@ rules:
   - DOMAIN-SUFFIX,epicgames.download.akamaized.net,DIRECT
   - DOMAIN-SUFFIX,origin-a.akamaihd.net,DIRECT
   - DOMAIN-SUFFIX,lvlt.origin.com,DIRECT
+  - DOMAIN,lvlt.cdn.ea.com,DIRECT
+  - DOMAIN,cdn-patch.swtor.com,DIRECT
+  - DOMAIN,egdownload.fastly-edge.com,DIRECT
+  - DOMAIN,epicgames-download1.akamaized.net,DIRECT
+  - DOMAIN,cloudflare.epicgamescdn.com,DIRECT
+  - DOMAIN,egs-cloudfront-chunks.epicgamescdn.com,DIRECT
+  - DOMAIN,download2.epicgames.com,DIRECT
+  - DOMAIN,download3.epicgames.com,DIRECT
+  - DOMAIN,download4.epicgames.com,DIRECT
+  - DOMAIN,fastly-download.epicgames.com,DIRECT
+  - DOMAIN,cdn1.epicgames.com,DIRECT
+  - DOMAIN,cdn2.epicgames.com,DIRECT
+  - DOMAIN,cdn.unrealengine.com,DIRECT
+  - DOMAIN,cdn1.unrealengine.com,DIRECT
+  - DOMAIN,cdn2.unrealengine.com,DIRECT
+  - DOMAIN,cdn3.unrealengine.com,DIRECT
   # Blizzard / Battle.net CDN
   - DOMAIN-SUFFIX,blzddist1-a.akamaihd.net,DIRECT
   - DOMAIN-SUFFIX,blzddist.akamaized.net,DIRECT

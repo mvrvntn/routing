@@ -743,13 +743,30 @@ dns:
   proxy-server-nameserver:
     - 77.88.8.8
     - 77.88.8.1
-  direct-nameserver:
+  direct-nameserver: &direct-dns
     - 77.88.8.8
     - 77.88.8.1
   nameserver:
     - https://8.8.8.8/dns-query
     - https://8.8.4.4/dns-query
   nameserver-policy:
+    cdn-patch.swtor.com: *direct-dns
+    origin-a.akamaihd.net: *direct-dns
+    egdownload.fastly-edge.com: *direct-dns
+    epicgames-download1.akamaized.net: *direct-dns
+    cloudflare.epicgamescdn.com: *direct-dns
+    egs-cloudfront-chunks.epicgamescdn.com: *direct-dns
+    download.epicgames.com: *direct-dns
+    download2.epicgames.com: *direct-dns
+    download3.epicgames.com: *direct-dns
+    download4.epicgames.com: *direct-dns
+    fastly-download.epicgames.com: *direct-dns
+    cdn1.epicgames.com: *direct-dns
+    cdn2.epicgames.com: *direct-dns
+    cdn.unrealengine.com: *direct-dns
+    cdn1.unrealengine.com: *direct-dns
+    cdn2.unrealengine.com: *direct-dns
+    cdn3.unrealengine.com: *direct-dns
     'rule-set:private-domains,category-ru,whitelist':
       - 77.88.8.8
       - 77.88.8.1
@@ -1211,6 +1228,22 @@ rules:
   - DOMAIN-SUFFIX,epicgames.download.akamaized.net,DIRECT
   - DOMAIN-SUFFIX,origin-a.akamaihd.net,DIRECT
   - DOMAIN-SUFFIX,lvlt.origin.com,DIRECT
+  - DOMAIN,lvlt.cdn.ea.com,DIRECT
+  - DOMAIN,cdn-patch.swtor.com,DIRECT
+  - DOMAIN,egdownload.fastly-edge.com,DIRECT
+  - DOMAIN,epicgames-download1.akamaized.net,DIRECT
+  - DOMAIN,cloudflare.epicgamescdn.com,DIRECT
+  - DOMAIN,egs-cloudfront-chunks.epicgamescdn.com,DIRECT
+  - DOMAIN,download2.epicgames.com,DIRECT
+  - DOMAIN,download3.epicgames.com,DIRECT
+  - DOMAIN,download4.epicgames.com,DIRECT
+  - DOMAIN,fastly-download.epicgames.com,DIRECT
+  - DOMAIN,cdn1.epicgames.com,DIRECT
+  - DOMAIN,cdn2.epicgames.com,DIRECT
+  - DOMAIN,cdn.unrealengine.com,DIRECT
+  - DOMAIN,cdn1.unrealengine.com,DIRECT
+  - DOMAIN,cdn2.unrealengine.com,DIRECT
+  - DOMAIN,cdn3.unrealengine.com,DIRECT
   # Blizzard / Battle.net CDN
   - DOMAIN-SUFFIX,blzddist1-a.akamaihd.net,DIRECT
   - DOMAIN-SUFFIX,blzddist.akamaized.net,DIRECT
