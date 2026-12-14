@@ -1,5 +1,5 @@
 # NAME: youtube.list
-# TOTAL RULES: 177
+# TOTAL RULES: 176
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,youtube
@@ -148,7 +148,6 @@ DOMAIN-SUFFIX,youtube.pt
 DOMAIN-SUFFIX,youtube.qa
 DOMAIN-SUFFIX,youtube.ro
 DOMAIN-SUFFIX,youtube.rs
-DOMAIN-SUFFIX,youtube.ru
 DOMAIN-SUFFIX,youtube.sa
 DOMAIN-SUFFIX,youtube.se
 DOMAIN-SUFFIX,youtube.sg

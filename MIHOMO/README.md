@@ -17,10 +17,29 @@
 | [`template_whitelist.yaml`](template_whitelist.yaml) | Шаблон режима высокой автономии (Белый список критической инфраструктуры) для [Remnawave](https://docs.rw). |
 | [`template_3x-ui.yaml`](template_3x-ui.yaml) | Шаблон для панели [3x-ui](https://github.com/hydraponique/3x-ui) со встроенной маршрутизацией. |
 | [`games.yaml`](games.yaml) | Список процессов популярных сетевых игр и лаунчеров (Steam, Epic, Riot, EFT, CS2, GTA RP, античиты). |
-| [`ru-apps.yaml`](ru-apps.yaml) | Пакеты российских Android-приложений для прямого доступа. |
+| [`ru-apps.yaml`](ru-apps.yaml) | Правила `PROCESS-NAME` для Android и источник исключений из VPN. |
+| [`ru-apps-windows.yaml`](ru-apps-windows.yaml) | Windows: прямые подключения по имени или пути процесса после доменных правил. |
 | [`torrent-clients.yaml`](torrent-clients.yaml) | Список процессов торрент-клиентов для исключения из проксирования. |
 
 ---
+
+## Windows: правила процессов
+
+В `default`, `template_remnawave` и `template_3x-ui` правило `RULE-SET,ru-apps-windows,DIRECT` действует, только если Mihomo определил процесс и не сработало более раннее правило. Это не исключение из TUN. Список обновляется раз в сутки.
+
+В списке MAX, VK Мессенджер, Яндекс Диск, Музыка и Телемост, лаунчеры VK Play и Lesta, Контур.Плагин, СБИС Плагин и клиенты 1С:Предприятия 8. Сайты в браузере и сами игры под эти правила не попадают. Для общих имён проверяется путь: нестандартная установка может не совпасть, а старый клиент MY.GAMES в той же папке `AppData\Local\GameCenter` неотличим от VK Play.
+
+## Android: два уровня маршрутизации
+
+В `ru-apps.yaml` имена пакетов чувствительны к регистру. До строки `  # PROCESS-ONLY` находятся приложения, весь трафик которых может идти мимо VPN. Только эта часть попадает в `INCY/ru-apps.txt` и `tun.exclude-package` шаблона Remnawave. В таком режиме даже доменные правила VPN и блокировки не применяются. После обновления списка переподключите VPN.
+
+Ниже границы — только правила процесса. Весь файл используется как `RULE-SET,ru-apps,DIRECT` в обычных профилях Mihomo: правила доменов выше по списку имеют приоритет. В RELOCANT этот набор, наоборот, направлен в прокси РФ. Список не содержит процессов Windows и не управляет приложениями iOS.
+
+Обычный Яндекс Браузер и Lite в список не входят. Корпоративный браузер учитывается только по имени процесса. Для Android TV сохранено прежнее исключение: в профиле с полным обходом все сайты в `com.yandex.browser.tv` открываются вне VPN.
+
+Каждый понедельник в 06:37 UTC [Audit Android ru-apps](../.github/workflows/audit-ru-apps.yml) сравнивает [Lanakod](https://github.com/Lanakod/russian-android-apps), [sh1shd](https://github.com/sh1shd/russia-apps-list) и [ChaMi](https://github.com/chami-vpn/chami-rules). Отчёт в Actions → Summary, без автодобавления. Для локальной проверки нужен OpenSSL в PATH: `python -m scripts.audit_ru_apps`.
+
+Проверьте издателя и назначение приложения. Новое правило `  - PROCESS-NAME,имя.пакета` добавляйте в конец файла, выше границы — только при необходимости полного обхода. Из корня репозитория запустите `python scripts/sync_ru_apps.py` и `python -m unittest discover tests` с зависимостями из `requirements.txt`. Границу не удаляйте и не сортируйте секции вместе.
 
 ## ⚡ Модульная вставка (в существующий конфиг)
 

@@ -63,7 +63,6 @@ com.zvooq.openplay
 es.hol.ing.zagsr
 im.dlg.dialogx
 im.dlg.enterprise
-io.github.dovecoteescapee.byedpi
 io.itforces.android.timetable
 logo.com.mbanking
 org.orange.mobile
@@ -263,7 +262,6 @@ ru.yandex_team.calendar_app
 ru.yoo.business
 ru.yoo.kassa
 ru.yoo.money
-ru.yoo.sdk.kassa.payments.example.release
 ru.yota.android
 ru.zhuck.webapp
 ru.ok.android
@@ -302,7 +300,6 @@ by.advasoft.android.troika.app
 com.octopod.russianpost.client.android
 ru.dahl.messenger
 ru.dns.shop.android
-ru.max.messenger
 ru.aeroflot
 az.vtb.android
 business.gid.hero
@@ -344,7 +341,6 @@ com.pogoda.infometeos
 com.programmisty.emiasapp
 com.rostelecom.printservice
 com.rzd.eventsrzd
-com.sdkit.search.app
 com.spbtv.rosing
 com.vk.admin
 com.vk.calls
@@ -410,7 +406,6 @@ ru.mail.cloud
 ru.mail.horo.android
 ru.mail.intranet
 ru.mail.my
-ru.mail.search.electroscope
 ru.megafon.vn.client
 ru.megalabs.multifon
 ru.mgfoms.pandora
@@ -506,7 +501,6 @@ ru.x5.wl.slata
 ru.x5.wrs2
 ru.x5.x5job
 ru.yandex.mobile.fmradio
-ru.yandex.searchplugin
 ru.yandex.telemost
 ru.yozhka
 ruagro.start.tech
@@ -518,7 +512,6 @@ wb.partners
 wildberries.business
 com.uma.musicvk
 ru.zen.android
-com.yandex.searchapp
 ru.alfastrah.app
 ru.bankuralsib.mb.android
 com.evrasiar
@@ -599,7 +592,6 @@ ru.yandex.mobile.afisha
 ru.yandex.market.pickuppointpro
 com.yandex.internetometer
 com.yandex.browser.tv
-com.yandex.browser.corp
 com.ncloudtech.cloudoffice
 ru.ncloudtech.squadus
 com.kaspersky.kes
@@ -618,3 +610,20 @@ ru.kinomax
 com.cinema5.cinemasapp
 com.podsas.sasflix
 ru.pepper
+cb.ibank
+com.bank.domrf.v2
+com.idamobile.android.LockoBank
+ru.wildberries.bank
+ru.gosuslugi.goscan
+ru.sitesoft.fssp
+io.citizens.security
+ru.trudvsem.mobile
+ru.netvoxlab.mydocapp
+ru.mes.dnevnik.fgis
+ru.nso.dnevnik
+ru.gorparkovki.federal
+ru.ingos.ingomobile
+ru.reso.osago
+ru.sogaz.app
+ru.gpbmobile.lk
+com.licard.b2b

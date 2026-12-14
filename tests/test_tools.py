@@ -159,6 +159,7 @@ class TestToolsSuite(unittest.TestCase):
         for p in glob.glob(os.path.join(BASE_DIR, "data", "*")):
             with open(p, "r", encoding="utf-8") as f:
                 lines = [l.strip().lower() for l in f if l.strip() and not l.strip().startswith("#")]
+            self.assertTrue(lines, f"Empty GeoSite source: {p}")
             seen = set()
             for l in lines:
                 self.assertNotIn(l, seen, f"Duplicate entry '{l}' found in {os.path.basename(p)}")
@@ -841,6 +842,10 @@ class TestToolsSuite(unittest.TestCase):
             with open(fpath, "r", encoding="utf-8") as f:
                 data = yaml.safe_load(f)
             rules = data.get("rules", [])
+            self.assertEqual(rules[-1], "MATCH,PROXY")
+            for rule in rules:
+                if rule.startswith("RULE-SET,"):
+                    self.assertIn(rule.split(",")[1], data["rule-providers"], fname)
             idx_yt = next(i for i, r in enumerate(rules) if r.startswith("RULE-SET,youtube,"))
             idx_dc = next(i for i, r in enumerate(rules) if r.startswith("RULE-SET,discord,"))
             idx_steam = next(i for i, r in enumerate(rules) if r.startswith("RULE-SET,steam,"))
@@ -848,6 +853,7 @@ class TestToolsSuite(unittest.TestCase):
             idx_fcm = next(i for i, r in enumerate(rules) if r == "DOMAIN-SUFFIX,fcm.googleapis.com,DIRECT")
             idx_fcm_xmpp = next(i for i, r in enumerate(rules) if r == "DOMAIN-SUFFIX,fcm-xmpp.googleapis.com,DIRECT")
             idx_geo = next(i for i, r in enumerate(rules) if r.startswith("RULE-SET,category-geoblock-ru,"))
+            self.assertIn("DOMAIN-SUFFIX,vivox.com,DIRECT", rules[:idx_geo], fname)
             self.assertLess(idx_yt, idx_geo, f"youtube rule must precede category-geoblock-ru in {fname}")
             self.assertLess(idx_dc, idx_geo, f"discord rule must precede category-geoblock-ru in {fname}")
             self.assertLess(idx_steam, idx_geo, f"steam rule must precede category-geoblock-ru in {fname}")
@@ -1347,7 +1353,7 @@ class TestToolsSuite(unittest.TestCase):
         self.assertIn("185.178.208.73/32", fix_lines)
 
     def test_incy_ru_apps_sync(self):
-        """Ensure INCY/ru-apps.txt and MIHOMO/template_remnawave.yaml exclude-package match MIHOMO/ru-apps.yaml."""
+        """Only the approved section may bypass the Android tunnel."""
         import yaml
 
         src_path = os.path.join(BASE_DIR, "MIHOMO", "ru-apps.yaml")
@@ -1355,16 +1361,9 @@ class TestToolsSuite(unittest.TestCase):
         tpl_path = os.path.join(BASE_DIR, "MIHOMO", "template_remnawave.yaml")
         self.assertTrue(os.path.isfile(dst_path), "INCY/ru-apps.txt must exist")
 
+        from scripts.sync_ru_apps import parse_policy
         with open(src_path, "r", encoding="utf-8") as f:
-            data = yaml.safe_load(f) or {}
-        expected, seen = [], set()
-        for item in data.get("payload") or []:
-            s = str(item).strip()
-            if s.startswith("PROCESS-NAME,"):
-                pkg = s.split(",", 1)[1].strip()
-                if pkg and pkg not in seen:
-                    seen.add(pkg)
-                    expected.append(pkg)
+            _, expected = parse_policy(f.read())
 
         with open(dst_path, "r", encoding="utf-8") as f:
             raw = f.read()
@@ -1376,7 +1375,7 @@ class TestToolsSuite(unittest.TestCase):
             self.assertNotIn("PROCESS-NAME", line, f"PROCESS-NAME leaked into INCY/ru-apps.txt: {line}")
             self.assertFalse(any(ch.isspace() for ch in line), f"Whitespace found in INCY/ru-apps.txt: {line!r}")
         self.assertEqual(len(lines), len(set(lines)), "Duplicate package IDs found in INCY/ru-apps.txt")
-        self.assertEqual(lines, expected, "INCY/ru-apps.txt must match MIHOMO/ru-apps.yaml package list")
+        self.assertEqual(lines, expected, "INCY/ru-apps.txt must match the bypass section")
 
         with open(tpl_path, "r", encoding="utf-8") as f:
             tpl_raw = f.read()
@@ -1386,7 +1385,7 @@ class TestToolsSuite(unittest.TestCase):
         self.assertEqual(
             (tpl_data.get("tun") or {}).get("exclude-package"),
             expected,
-            "MIHOMO/template_remnawave.yaml tun.exclude-package must match MIHOMO/ru-apps.yaml",
+            "MIHOMO/template_remnawave.yaml tun.exclude-package must match the bypass section",
         )
 
 

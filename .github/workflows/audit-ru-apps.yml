@@ -1,0 +1,24 @@
+name: Audit Android ru-apps
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --no-cache-dir -r requirements.txt
+      - name: Compare catalogs without importing packages
+        run: python -m scripts.audit_ru_apps >> "$GITHUB_STEP_SUMMARY"

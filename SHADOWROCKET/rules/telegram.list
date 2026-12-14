@@ -1,5 +1,5 @@
 # NAME: telegram.list
-# TOTAL RULES: 29
+# TOTAL RULES: 28
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,cdn-telegram.org
@@ -30,4 +30,3 @@ DOMAIN-SUFFIX,stel.com
 DOMAIN-SUFFIX,telegramdownload.com
 DOMAIN-SUFFIX,tapps.to
 DOMAIN-SUFFIX,tlgrm.app
-DOMAIN-SUFFIX,tlgrm.ru

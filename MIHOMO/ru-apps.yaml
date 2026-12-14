@@ -64,7 +64,6 @@ payload:
   - PROCESS-NAME,es.hol.ing.zagsr
   - PROCESS-NAME,im.dlg.dialogx
   - PROCESS-NAME,im.dlg.enterprise
-  - PROCESS-NAME,io.github.dovecoteescapee.byedpi
   - PROCESS-NAME,io.itforces.android.timetable
   - PROCESS-NAME,logo.com.mbanking
   - PROCESS-NAME,org.orange.mobile
@@ -264,7 +263,6 @@ payload:
   - PROCESS-NAME,ru.yoo.business
   - PROCESS-NAME,ru.yoo.kassa
   - PROCESS-NAME,ru.yoo.money
-  - PROCESS-NAME,ru.yoo.sdk.kassa.payments.example.release
   - PROCESS-NAME,ru.yota.android
   - PROCESS-NAME,ru.zhuck.webapp
   - PROCESS-NAME,ru.ok.android
@@ -303,7 +301,6 @@ payload:
   - PROCESS-NAME,com.octopod.russianpost.client.android
   - PROCESS-NAME,ru.dahl.messenger
   - PROCESS-NAME,ru.dns.shop.android
-  - PROCESS-NAME,ru.max.messenger
   - PROCESS-NAME,ru.aeroflot
   - PROCESS-NAME,az.vtb.android
   - PROCESS-NAME,business.gid.hero
@@ -345,7 +342,6 @@ payload:
   - PROCESS-NAME,com.programmisty.emiasapp
   - PROCESS-NAME,com.rostelecom.printservice
   - PROCESS-NAME,com.rzd.eventsrzd
-  - PROCESS-NAME,com.sdkit.search.app
   - PROCESS-NAME,com.spbtv.rosing
   - PROCESS-NAME,com.vk.admin
   - PROCESS-NAME,com.vk.calls
@@ -411,7 +407,6 @@ payload:
   - PROCESS-NAME,ru.mail.horo.android
   - PROCESS-NAME,ru.mail.intranet
   - PROCESS-NAME,ru.mail.my
-  - PROCESS-NAME,ru.mail.search.electroscope
   - PROCESS-NAME,ru.megafon.vn.client
   - PROCESS-NAME,ru.megalabs.multifon
   - PROCESS-NAME,ru.mgfoms.pandora
@@ -507,7 +502,6 @@ payload:
   - PROCESS-NAME,ru.x5.wrs2
   - PROCESS-NAME,ru.x5.x5job
   - PROCESS-NAME,ru.yandex.mobile.fmradio
-  - PROCESS-NAME,ru.yandex.searchplugin
   - PROCESS-NAME,ru.yandex.telemost
   - PROCESS-NAME,ru.yozhka
   - PROCESS-NAME,ruagro.start.tech
@@ -519,7 +513,6 @@ payload:
   - PROCESS-NAME,wildberries.business
   - PROCESS-NAME,com.uma.musicvk
   - PROCESS-NAME,ru.zen.android
-  - PROCESS-NAME,com.yandex.searchapp
   - PROCESS-NAME,ru.alfastrah.app
   - PROCESS-NAME,ru.bankuralsib.mb.android
   - PROCESS-NAME,com.evrasiar
@@ -600,7 +593,6 @@ payload:
   - PROCESS-NAME,ru.yandex.market.pickuppointpro
   - PROCESS-NAME,com.yandex.internetometer
   - PROCESS-NAME,com.yandex.browser.tv
-  - PROCESS-NAME,com.yandex.browser.corp
   - PROCESS-NAME,com.ncloudtech.cloudoffice
   - PROCESS-NAME,ru.ncloudtech.squadus
   - PROCESS-NAME,com.kaspersky.kes
@@ -619,3 +611,27 @@ payload:
   - PROCESS-NAME,com.cinema5.cinemasapp
   - PROCESS-NAME,com.podsas.sasflix
   - PROCESS-NAME,ru.pepper
+  - PROCESS-NAME,cb.ibank
+  - PROCESS-NAME,com.bank.domrf.v2
+  - PROCESS-NAME,com.idamobile.android.LockoBank
+  - PROCESS-NAME,ru.wildberries.bank
+  - PROCESS-NAME,ru.gosuslugi.goscan
+  - PROCESS-NAME,ru.sitesoft.fssp
+  - PROCESS-NAME,io.citizens.security
+  - PROCESS-NAME,ru.trudvsem.mobile
+  - PROCESS-NAME,ru.netvoxlab.mydocapp
+  - PROCESS-NAME,ru.mes.dnevnik.fgis
+  - PROCESS-NAME,ru.nso.dnevnik
+  - PROCESS-NAME,ru.gorparkovki.federal
+  - PROCESS-NAME,ru.ingos.ingomobile
+  - PROCESS-NAME,ru.reso.osago
+  - PROCESS-NAME,ru.sogaz.app
+  - PROCESS-NAME,ru.gpbmobile.lk
+  - PROCESS-NAME,com.licard.b2b
+
+  # PROCESS-ONLY
+  - PROCESS-NAME,com.sdkit.search.app
+  - PROCESS-NAME,ru.mail.search.electroscope
+  - PROCESS-NAME,ru.yandex.searchplugin
+  - PROCESS-NAME,com.yandex.searchapp
+  - PROCESS-NAME,com.yandex.browser.corp

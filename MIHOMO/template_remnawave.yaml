@@ -144,7 +144,6 @@ tun:
     - es.hol.ing.zagsr
     - im.dlg.dialogx
     - im.dlg.enterprise
-    - io.github.dovecoteescapee.byedpi
     - io.itforces.android.timetable
     - logo.com.mbanking
     - org.orange.mobile
@@ -344,7 +343,6 @@ tun:
     - ru.yoo.business
     - ru.yoo.kassa
     - ru.yoo.money
-    - ru.yoo.sdk.kassa.payments.example.release
     - ru.yota.android
     - ru.zhuck.webapp
     - ru.ok.android
@@ -383,7 +381,6 @@ tun:
     - com.octopod.russianpost.client.android
     - ru.dahl.messenger
     - ru.dns.shop.android
-    - ru.max.messenger
     - ru.aeroflot
     - az.vtb.android
     - business.gid.hero
@@ -425,7 +422,6 @@ tun:
     - com.programmisty.emiasapp
     - com.rostelecom.printservice
     - com.rzd.eventsrzd
-    - com.sdkit.search.app
     - com.spbtv.rosing
     - com.vk.admin
     - com.vk.calls
@@ -491,7 +487,6 @@ tun:
     - ru.mail.horo.android
     - ru.mail.intranet
     - ru.mail.my
-    - ru.mail.search.electroscope
     - ru.megafon.vn.client
     - ru.megalabs.multifon
     - ru.mgfoms.pandora
@@ -587,7 +582,6 @@ tun:
     - ru.x5.wrs2
     - ru.x5.x5job
     - ru.yandex.mobile.fmradio
-    - ru.yandex.searchplugin
     - ru.yandex.telemost
     - ru.yozhka
     - ruagro.start.tech
@@ -599,7 +593,6 @@ tun:
     - wildberries.business
     - com.uma.musicvk
     - ru.zen.android
-    - com.yandex.searchapp
     - ru.alfastrah.app
     - ru.bankuralsib.mb.android
     - com.evrasiar
@@ -680,7 +673,6 @@ tun:
     - ru.yandex.market.pickuppointpro
     - com.yandex.internetometer
     - com.yandex.browser.tv
-    - com.yandex.browser.corp
     - com.ncloudtech.cloudoffice
     - ru.ncloudtech.squadus
     - com.kaspersky.kes
@@ -699,6 +691,23 @@ tun:
     - com.cinema5.cinemasapp
     - com.podsas.sasflix
     - ru.pepper
+    - cb.ibank
+    - com.bank.domrf.v2
+    - com.idamobile.android.LockoBank
+    - ru.wildberries.bank
+    - ru.gosuslugi.goscan
+    - ru.sitesoft.fssp
+    - io.citizens.security
+    - ru.trudvsem.mobile
+    - ru.netvoxlab.mydocapp
+    - ru.mes.dnevnik.fgis
+    - ru.nso.dnevnik
+    - ru.gorparkovki.federal
+    - ru.ingos.ingomobile
+    - ru.reso.osago
+    - ru.sogaz.app
+    - ru.gpbmobile.lk
+    - com.licard.b2b
     # END: ru-apps
 dns:
   enable: true
@@ -1158,6 +1167,14 @@ rule-providers:
     path: ./ruleset/games.yaml
     proxy: 🇫🇲❯ АВТО
     interval: 86400
+  ru-apps-windows:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://cdn.jsdelivr.net/gh/mvrvntn/routing@release/mihomo/ru-apps-windows.yaml
+    path: ./ruleset/ru-apps-windows.yaml
+    proxy: 🇫🇲❯ АВТО
+    interval: 86400
   ru-apps:
     type: http
     behavior: classical
@@ -1220,6 +1237,7 @@ rules:
   - DOMAIN-SUFFIX,fast.com,DIRECT
   - DOMAIN-SUFFIX,ooklaserver.net,DIRECT
   # Steam, Epic, Origin CDN
+  - DOMAIN-SUFFIX,vivox.com,DIRECT
   - DOMAIN-SUFFIX,steamcontent.com,DIRECT
   - DOMAIN-SUFFIX,steamstatic.com,DIRECT
   - DOMAIN-SUFFIX,steampipe.akamaized.net,DIRECT
@@ -1288,6 +1306,7 @@ rules:
   - RULE-SET,category-ru,DIRECT                    # RU-сайты, жесткая зависимость от whitelist
   - RULE-SET,whitelist,DIRECT                      # RU-белосписочный (домены)
   - RULE-SET,ru-apps,DIRECT                        # RU-приложения Android
+  - RULE-SET,ru-apps-windows,DIRECT
   - RULE-SET,direct-ips,DIRECT
 
   # --- Всё остальное → PROXY ---

@@ -494,6 +494,7 @@ jobs:
             cp -a /tmp/mihomo_rules/. release/mihomo/ 2>/dev/null || true
             cp -f MIHOMO/games.yaml release/mihomo/ 2>/dev/null || true
             cp -f MIHOMO/ru-apps.yaml release/mihomo/ 2>/dev/null || true
+            cp -f MIHOMO/ru-apps-windows.yaml release/mihomo/
             cp -f MIHOMO/torrent-clients.yaml release/mihomo/ 2>/dev/null || true
             if [ -d geoip_src/output/mrs ]; then
               for rule in discord telegram whitelist private; do
@@ -621,31 +622,7 @@ jobs:
           update_relocant_client "HAPP"
           update_relocant_client "INCY"
 
-          python3 - <<'PY'
-          import pathlib, re, yaml
-
-          data = yaml.safe_load(pathlib.Path("MIHOMO/ru-apps.yaml").read_text(encoding="utf-8")) or {}
-          seen, out = set(), []
-          for item in data.get("payload") or []:
-              s = str(item).strip()
-              if s.startswith("PROCESS-NAME,"):
-                  pkg = s.split(",", 1)[1].strip()
-                  if pkg and pkg not in seen:
-                      seen.add(pkg)
-                      out.append(pkg)
-          assert out, "MIHOMO/ru-apps.yaml produced empty ru-apps list"
-          pathlib.Path("INCY/ru-apps.txt").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
-
-          tpl_path = pathlib.Path("MIHOMO/template_remnawave.yaml")
-          tpl_text = tpl_path.read_text(encoding="utf-8")
-          begin = "    # BEGIN: ru-apps (synced from MIHOMO/ru-apps.yaml)"
-          end = "    # END: ru-apps"
-          pattern = re.compile(rf"({re.escape(begin)}\n).*?({re.escape(end)})", re.DOTALL)
-          assert pattern.search(tpl_text), "Missing ru-apps exclude-package markers in MIHOMO/template_remnawave.yaml"
-          body = "\n".join(f"    - {pkg}" for pkg in out) + "\n"
-          updated = pattern.sub(rf"\1{body}\2", tpl_text, count=1)
-          tpl_path.write_text(updated, encoding="utf-8", newline="\n")
-          PY
+          python3 scripts/sync_ru_apps.py
 
       # --- 5.1 BUILD SHADOWROCKET CONFIGS & RULESETS ---
       - name: Build Shadowrocket profiles & rulesets

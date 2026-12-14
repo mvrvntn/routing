@@ -230,6 +230,7 @@ DOMAIN-KEYWORD,mtalk,DIRECT
 DOMAIN-SUFFIX,fcm.googleapis.com,DIRECT
 
 # --- Прямой доступ: Игровые платформы и стриминг (до geoblock-ru) ---
+DOMAIN-SUFFIX,vivox.com,DIRECT
 RULE-SET,{REPO_URL}/SHADOWROCKET/rules/steam.list,DIRECT
 RULE-SET,{REPO_URL}/SHADOWROCKET/rules/epicgames.list,DIRECT
 RULE-SET,{REPO_URL}/SHADOWROCKET/rules/riot.list,DIRECT
