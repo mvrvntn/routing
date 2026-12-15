@@ -64,7 +64,9 @@ class TestDefaultRoutes(unittest.TestCase):
     def test_first_site_matches(self):
         direct = """youtube.ru www.youtube.ru tlgrm.ru voice.vivox.com api.ipify.org
                     ipinfo.io checkip.amazonaws.com 2ip.ru api.push.apple.com
-                    fcm-xmpp.googleapis.com ea.com cdn.steamcontent.com""".split()
+                    fcm-xmpp.googleapis.com ea.com cdn.steamcontent.com
+                    smotreshka.sequoia-api.lfstrm.tv auth.avs.io www.wildberries.uz
+                    tbank.global sentry.i.kefir.games""".split()
         proxy = """copilot.microsoft.com accounts.google.com humb.apple.com
                    auth.openai.com ws.chatgpt.com api.anthropic.com claude.ai
                    platform.claude.com bridge.claudeusercontent.com gemini.google.com

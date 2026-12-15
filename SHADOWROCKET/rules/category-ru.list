@@ -1,5 +1,5 @@
 # NAME: category-ru.list
-# TOTAL RULES: 430
+# TOTAL RULES: 435
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,2ip.io
@@ -152,6 +152,7 @@ DOMAIN-SUFFIX,yuanshen.com
 DOMAIN-SUFFIX,lesta.games
 DOMAIN-SUFFIX,astrum.gg
 DOMAIN-SUFFIX,astrum.games
+DOMAIN-SUFFIX,kefir.games
 DOMAIN-SUFFIX,blizzard.com
 DOMAIN-SUFFIX,battle.net
 DOMAIN-SUFFIX,ea.com
@@ -180,6 +181,7 @@ DOMAIN-SUFFIX,mng.tl
 DOMAIN-SUFFIX,timeweb.net
 DOMAIN-SUFFIX,beget.com
 DOMAIN-SUFFIX,pobeda.aero
+DOMAIN-SUFFIX,avs.io
 DOMAIN-SUFFIX,cdek.market
 DOMAIN-SUFFIX,gismeteo.com
 DOMAIN-SUFFIX,my.games
@@ -194,6 +196,7 @@ DOMAIN-SUFFIX,stormwall.pro
 DOMAIN-SUFFIX,sber.me
 DOMAIN-SUFFIX,sber.cloud
 DOMAIN-SUFFIX,tbank.com
+DOMAIN-SUFFIX,tbank.global
 DOMAIN-SUFFIX,tbank-online.com
 DOMAIN-SUFFIX,tpay.me
 DOMAIN-SUFFIX,yoomoney.com
@@ -348,6 +351,7 @@ DOMAIN-SUFFIX,24h.tv
 DOMAIN-SUFFIX,match.tv
 DOMAIN-SUFFIX,rutube.sport
 DOMAIN-SUFFIX,smotreshka.tv
+DOMAIN-SUFFIX,lfstrm.tv
 DOMAIN-SUFFIX,wink.am
 DOMAIN-SUFFIX,cdnvideohub.com
 DOMAIN-SUFFIX,kinoafisha.info
@@ -378,6 +382,7 @@ DOMAIN-SUFFIX,wildberries.ge
 DOMAIN-SUFFIX,wildberries.kg
 DOMAIN-SUFFIX,wildberries.tj
 DOMAIN-SUFFIX,wildberries.tm
+DOMAIN-SUFFIX,wildberries.uz
 DOMAIN-SUFFIX,perekrestok.com
 DOMAIN-SUFFIX,x5.ai
 DOMAIN-SUFFIX,lenta.tech

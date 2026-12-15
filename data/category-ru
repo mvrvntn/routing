@@ -190,6 +190,7 @@ domain:yuanshen.com
 domain:lesta.games
 domain:astrum.gg
 domain:astrum.games
+domain:kefir.games
 
 # Direct Gaming (Battle.net, EA, Ubisoft, Roblox, Gaijin, PoE, MLBB, BattlEye - low ping directly)
 domain:blizzard.com
@@ -224,6 +225,7 @@ domain:mng.tl
 domain:timeweb.net
 domain:beget.com
 domain:pobeda.aero
+domain:avs.io
 domain:cdek.market
 domain:gismeteo.com
 domain:my.games
@@ -240,6 +242,7 @@ domain:stormwall.pro
 domain:sber.me
 domain:sber.cloud
 domain:tbank.com
+domain:tbank.global
 domain:tbank-online.com
 domain:tpay.me
 domain:yoomoney.com
@@ -405,6 +408,7 @@ domain:24h.tv
 domain:match.tv
 domain:rutube.sport
 domain:smotreshka.tv
+domain:lfstrm.tv
 domain:wink.am
 domain:cdnvideohub.com
 domain:kinoafisha.info
@@ -435,6 +439,7 @@ domain:wildberries.ge
 domain:wildberries.kg
 domain:wildberries.tj
 domain:wildberries.tm
+domain:wildberries.uz
 domain:perekrestok.com
 domain:x5.ai
 domain:lenta.tech
