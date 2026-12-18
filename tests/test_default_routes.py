@@ -66,7 +66,7 @@ class TestDefaultRoutes(unittest.TestCase):
                     ipinfo.io checkip.amazonaws.com 2ip.ru api.push.apple.com
                     fcm-xmpp.googleapis.com ea.com cdn.steamcontent.com
                     smotreshka.sequoia-api.lfstrm.tv auth.avs.io www.wildberries.uz
-                    tbank.global sentry.i.kefir.games""".split()
+                    tbank.global sentry.i.kefir.games volna.top srv.volna.top hls.volna.top""".split()
         proxy = """copilot.microsoft.com accounts.google.com humb.apple.com
                    auth.openai.com ws.chatgpt.com api.anthropic.com claude.ai
                    platform.claude.com bridge.claudeusercontent.com gemini.google.com

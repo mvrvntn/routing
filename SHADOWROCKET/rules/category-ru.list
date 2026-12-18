@@ -1,5 +1,5 @@
 # NAME: category-ru.list
-# TOTAL RULES: 435
+# TOTAL RULES: 436
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,2ip.io
@@ -86,6 +86,7 @@ DOMAIN-SUFFIX,okko.tv
 DOMAIN-SUFFIX,okko.sport
 DOMAIN-SUFFIX,premier.one
 DOMAIN-SUFFIX,zvuk.com
+DOMAIN-SUFFIX,volna.top
 DOMAIN-SUFFIX,mangalib.me
 DOMAIN-SUFFIX,animego.me
 DOMAIN-SUFFIX,kinescope.io
