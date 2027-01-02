@@ -1,5 +1,5 @@
 # NAME: category-geoblock-ru.list
-# TOTAL RULES: 1726
+# TOTAL RULES: 1727
 # REPO: https://github.com/mvrvntn/routing
 
 DOMAIN-SUFFIX,10minutemail.com
@@ -665,6 +665,7 @@ DOMAIN-SUFFIX,hyperhost.ua
 DOMAIN-SUFFIX,hypstarcdn.com
 DOMAIN-SUFFIX,hyundainews.com
 DOMAIN-SUFFIX,iaai.com
+DOMAIN-SUFFIX,iappscert.com
 DOMAIN-SUFFIX,ibm.com
 DOMAIN-SUFFIX,ibytedtos.com
 DOMAIN-SUFFIX,ibyteimg.com
