@@ -1,0 +1,21 @@
+payload:
+  # MAX и VK Мессенджер
+  - 'PROCESS-PATH-REGEX,\\AppData\\(Roaming|Local)\\MAX\\max\.exe$'
+  - 'PROCESS-PATH-REGEX,\\AppData\\(Roaming|Local)\\MAX\\max-service\\max-service\.exe$'
+  - PROCESS-NAME,VK Мессенджер.exe
+  - 'PROCESS-PATH-REGEX,\\VK\\vk\.exe$'
+
+  - PROCESS-NAME,YandexDisk2.exe
+  - PROCESS-NAME,YandexDisk.exe
+  - PROCESS-NAME,Яндекс Музыка.exe
+  - PROCESS-NAME,YandexTelemost.exe
+
+  # VK Play и Lesta: не все процессы с именем GameCenter.exe или lgc.exe.
+  - 'PROCESS-PATH-REGEX,\\(AppData\\Local\\GameCenter|VK Play)\\GameCenter\.exe$'
+  - 'PROCESS-PATH-REGEX,\\Lesta\\GameCenter\\lgc\.exe$'
+
+  - PROCESS-NAME,Kontur.Plugin.Host.exe
+  - PROCESS-NAME,sbis3plugin.exe
+  - PROCESS-NAME,1cestart.exe
+  - PROCESS-NAME,1cv8.exe
+  - PROCESS-NAME,1cv8c.exe
